@@ -1,0 +1,4 @@
+admin login
+
+usrname = admin
+pass = admin

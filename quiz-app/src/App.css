@@ -1,0 +1,1180 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+
+
+/* src/App.css */
+
+/* --- Base Styles --- */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif; /* Using Poppins for modern look */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f0f2f5; /* Light background for the whole page */
+}
+
+.App {
+  text-align: center;
+  padding: 40px 20px; /* More padding top/bottom */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.App-header {
+  margin-bottom: 40px;
+}
+
+.App-header h1 {
+  font-size: 3em; /* Larger title */
+  color: #333; /* Darker text */
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for title */
+  letter-spacing: 1px;
+}
+
+/* --- Quiz Container --- */
+.quiz-container {
+  max-width: 650px; /* Slightly wider container */
+  width: 100%; /* Ensure it takes full width on smaller screens */
+  margin: 0 auto;
+  padding: 40px;
+  background-color: #ffffff; /* Clean white background */
+  border-radius: 15px; /* More rounded corners */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Deeper, softer shadow */
+  transition: transform 0.3s ease-in-out; /* Smooth transition on hover/focus */
+}
+
+/* Optional: Slight lift on hover */
+.quiz-container:hover {
+    transform: translateY(-5px);
+}
+
+/* --- Question Section --- */
+.question-section {
+  margin-bottom: 30px;
+}
+
+.question-count {
+  font-size: 1.2em;
+  color: #777;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.question-count span {
+  font-weight: bold;
+  color: #4CAF50; /* A friendly green for emphasis */
+  font-size: 1.5em; /* Larger question number */
+}
+
+.question-text {
+  font-size: 2.2em; /* Larger, bolder question text */
+  font-weight: 700;
+  color: #333;
+  line-height: 1.4; /* Better readability */
+  margin-bottom: 40px; /* More space before options */
+}
+
+/* --- Answer Section --- */
+.answer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Consistent spacing */
+}
+
+.option-button {
+  background-color: #e8f5e9; /* Light green background for options */
+  color: #388e3c; /* Darker green text */
+  padding: 18px 25px; /* More padding for bigger touch targets */
+  border: none; /* No border for a cleaner look */
+  border-radius: 10px; /* Rounded buttons */
+  font-size: 1.2em; /* Larger text in buttons */
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  text-align: left; /* Align text to the left */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08); /* Subtle shadow on buttons */
+}
+
+.option-button:hover {
+  background-color: #c8e6c9; /* Slightly darker green on hover */
+  transform: translateY(-3px); /* Lift effect */
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12); /* Enhanced shadow on hover */
+}
+
+.option-button:active {
+  transform: translateY(0); /* Press effect */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background-color: #a5d6a7; /* Even darker on click */
+}
+
+/* --- Result Container --- */
+.result-container {
+  max-width: 550px;
+  width: 100%;
+  margin: 50px auto;
+  padding: 50px;
+  background-color: #ffffff; /* White background for results too */
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.result-container h1 {
+  font-size: 3em;
+  color: #28a745; /* Strong success green */
+  margin-bottom: 25px;
+  text-shadow: 1px 1px 3px rgba(40, 167, 69, 0.3);
+}
+
+.result-container p {
+    font-size: 1.8em; /* Larger score text */
+    color: #555;
+    margin-bottom: 40px;
+    font-weight: 500;
+}
+
+.reset-button {
+    padding: 15px 35px; /* Larger button */
+    background-color: #007bff; /* Primary blue for reset */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.3em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3); /* Blue shadow */
+}
+.reset-button:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 123, 255, 0.4);
+}
+.reset-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(0, 123, 255, 0.2);
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+  .App-header h1 {
+    font-size: 2.5em;
+  }
+  .quiz-container, .result-container {
+    padding: 25px;
+    margin: 20px auto;
+  }
+  .question-text {
+    font-size: 1.8em;
+  }
+  .option-button, .reset-button {
+    font-size: 1em;
+    padding: 12px 20px;
+  }
+  .result-container h1 {
+    font-size: 2.5em;
+  }
+  .result-container p {
+    font-size: 1.5em;
+  }
+}
+
+@media (max-width: 480px) {
+  .App {
+    padding: 20px 10px;
+  }
+  .App-header h1 {
+    font-size: 2em;
+    margin-bottom: 20px;
+  }
+  .quiz-container, .result-container {
+    padding: 20px;
+    border-radius: 10px;
+  }
+  .question-count {
+    font-size: 1em;
+  }
+  .question-count span {
+    font-size: 1.2em;
+  }
+  .question-text {
+    font-size: 1.5em;
+    margin-bottom: 25px;
+  }
+  .answer-section {
+    gap: 10px;
+  }
+  .option-button {
+    padding: 10px 15px;
+    font-size: 0.9em;
+  }
+  .result-container h1 {
+    font-size: 2em;
+  }
+  .result-container p {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+  }
+  .reset-button {
+    font-size: 1em;
+    padding: 10px 20px;
+  }
+}
+
+
+/* src/App.css - Add these styles */
+
+/* --- Navigation Styles --- */
+.navbar {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 20px;
+    padding: 10px 0;
+    border-top: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+}
+
+.nav-link {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 5px 10px;
+}
+
+.nav-link:hover {
+    color: #0056b3;
+}
+
+/* --- Admin Panel Styles --- */
+.admin-container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+.admin-container h2 {
+    text-align: center;
+    color: #4CAF50; /* Admin green */
+}
+
+.question-form input[type="text"],
+.question-form select {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0 15px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.submit-button {
+    width: 100%;
+    background-color: #4CAF50;
+    color: white;
+    padding: 14px 20px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.question-list-section h3 {
+    margin-top: 20px;
+}
+
+.question-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+.question-list li {
+    padding: 10px;
+    border-bottom: 1px dashed #eee;
+}
+
+
+/* --- Admin Panel Styles (Add to src/App.css) --- */
+
+/* --- General Admin Container --- */
+.admin-container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #eee;
+}
+
+.admin-header h2 {
+    color: #007bff;
+    font-size: 1.8em;
+}
+
+.logout-button {
+    padding: 10px 20px;
+    background-color: #dc3545; /* Red for logout */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+.logout-button:hover {
+    background-color: #c82333;
+}
+
+/* --- Form Styles --- */
+
+.add-question-section h3 {
+    margin-top: 0;
+    color: #4CAF50; /* Green for "Add" */
+    border-left: 4px solid #4CAF50;
+    padding-left: 10px;
+    margin-bottom: 20px;
+}
+
+.question-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.question-form label {
+    font-weight: 600;
+    margin-bottom: -5px;
+    color: #333;
+}
+
+.question-form input[type="text"], 
+.question-form textarea,
+.question-form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    box-sizing: border-box;
+}
+
+.question-form textarea {
+    resize: vertical;
+}
+
+.option-input-group {
+    margin-bottom: 5px; /* Spacing between options */
+}
+
+.submit-button {
+    padding: 12px;
+    background-color: #4CAF50; /* Green submit button */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 10px;
+}
+
+.submit-button:hover {
+    background-color: #45a049;
+}
+
+/* --- Question List Styles --- */
+
+.question-list-section h3 {
+    color: #333;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+.question-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+.question-list li {
+    background-color: #f8f9fa;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    border-left: 4px solid #007bff;
+    font-size: 1em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.question-list li .q-number {
+    font-weight: bold;
+    color: #007bff;
+    margin-right: 10px;
+}
+
+.question-list li .q-answer {
+    color: #5cb85c;
+    font-weight: 500;
+    font-size: 0.9em;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0));
+    margin: 30px 0;
+}
+
+
+/* --- Login Specific Styles (Copied from previous step) --- */
+
+.admin-login-container {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.admin-login-container h2 {
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.input-group label {
+    font-weight: 500;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.login-error {
+    color: #dc3545;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: 500;
+}
+
+.login-button {
+    padding: 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 10px;
+}
+
+.login-button:hover {
+    background-color: #0056b3;
+}
+
+
+/* src/App.css */
+
+/* --- Base Styles (No Change) --- */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f0f2f5;
+}
+
+.App {
+  text-align: center;
+  padding: 40px 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.App-header {
+  margin-bottom: 40px;
+}
+
+.App-header h1 {
+  font-size: 3em;
+  color: #333;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  letter-spacing: 1px;
+}
+
+/* --- Quiz Container (No Change) --- */
+.quiz-container {
+  max-width: 650px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px;
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease-in-out;
+}
+.quiz-container:hover {
+    transform: translateY(-5px);
+}
+
+/* --- Question Section (No Change) --- */
+.question-section {
+  margin-bottom: 30px;
+}
+
+.question-count {
+  font-size: 1.2em;
+  color: #777;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.question-count span {
+  font-weight: bold;
+  color: #4CAF50;
+  font-size: 1.5em;
+}
+
+.question-text {
+  font-size: 2.2em;
+  font-weight: 700;
+  color: #333;
+  line-height: 1.4;
+  margin-bottom: 40px;
+}
+
+/* --- Answer Section (No Change) --- */
+.answer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.option-button {
+  background-color: #e8f5e9;
+  color: #388e3c;
+  padding: 18px 25px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.2em;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  text-align: left;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+}
+
+.option-button:hover {
+  background-color: #c8e6c9;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+}
+
+.option-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background-color: #a5d6a7;
+}
+
+/* --- Result Container (No Change) --- */
+.result-container {
+  max-width: 550px;
+  width: 100%;
+  margin: 50px auto;
+  padding: 50px;
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.result-container h1 {
+  font-size: 3em;
+  color: #28a745;
+  margin-bottom: 25px;
+  text-shadow: 1px 1px 3px rgba(40, 167, 69, 0.3);
+}
+
+.result-container p {
+    font-size: 1.8em;
+    color: #555;
+    margin-bottom: 40px;
+    font-weight: 500;
+}
+
+.reset-button {
+    padding: 15px 35px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.3em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+}
+.reset-button:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 123, 255, 0.4);
+}
+.reset-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(0, 123, 255, 0.2);
+}
+
+/* --- Navigation Bar Styles (No Change) --- */
+.navbar {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+    padding: 10px 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    width: 100%;
+    max-width: 650px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #007bff;
+    font-size: 1.1em;
+    font-weight: 600;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-link:hover {
+    background-color: #e6f7ff;
+    color: #0056b3;
+}
+
+.App-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+/* --- Admin Panel Styles (Updated for Question List and Buttons) --- */
+
+.admin-container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #eee;
+}
+
+.admin-header h2 {
+    color: #007bff;
+    font-size: 1.8em;
+}
+
+.logout-button {
+    padding: 10px 20px;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+.logout-button:hover {
+    background-color: #c82333;
+}
+
+/* --- Form Styles (No Change) --- */
+
+.add-question-section h3 {
+    margin-top: 0;
+    color: #4CAF50;
+    border-left: 4px solid #4CAF50;
+    padding-left: 10px;
+    margin-bottom: 20px;
+}
+
+.question-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.question-form label {
+    font-weight: 600;
+    margin-bottom: -5px;
+    color: #333;
+}
+
+.question-form input[type="text"], 
+.question-form textarea,
+.question-form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    box-sizing: border-box;
+}
+
+.question-form textarea {
+    resize: vertical;
+}
+
+.option-input-group {
+    margin-bottom: 5px;
+}
+
+.submit-button {
+    padding: 12px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 10px;
+}
+
+.submit-button:hover {
+    background-color: #45a049;
+}
+
+/* --- Question List Styles (UPDATED) --- */
+
+.question-list-section h3 {
+    color: #333;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    border-left: 4px solid #007bff; /* Blue border for list heading */
+    padding-left: 10px;
+}
+
+.question-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+.question-item { /* Changed from li to .question-item for better targeting */
+    background-color: #f8f9fa;
+    padding: 15px; /* More padding */
+    margin-bottom: 10px; /* More space between items */
+    border-radius: 8px; /* Slightly more rounded */
+    border-left: 5px solid #007bff; /* Stronger blue indicator */
+    display: flex;
+    flex-direction: column; /* Stack info and actions on small screens */
+    gap: 10px; /* Space between info and buttons */
+    justify-content: space-between;
+    align-items: flex-start; /* Align info to start */
+    transition: box-shadow 0.2s ease;
+}
+
+.question-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Lift effect on hover */
+}
+
+.q-info {
+    flex-grow: 1; /* Allows info to take available space */
+    display: flex;
+    flex-wrap: wrap; /* Allow text to wrap */
+    align-items: baseline;
+    font-size: 1em;
+    line-height: 1.4;
+}
+
+.q-number {
+    font-weight: bold;
+    color: #007bff;
+    margin-right: 8px;
+    font-size: 1.1em;
+    min-width: 40px; /* Ensure Q# takes up consistent space */
+}
+
+.q-text {
+    flex-grow: 1; /* Question text takes available space */
+    color: #333;
+    margin-right: 10px;
+}
+
+.q-answer {
+    color: #28a745; /* Green for correct answer info */
+    font-weight: 500;
+    font-size: 0.9em;
+    white-space: nowrap; /* Keep "Correct: Option X" on one line */
+    margin-left: auto; /* Push to the right */
+}
+
+.q-actions {
+    display: flex;
+    gap: 10px; /* Space between buttons */
+    margin-top: 10px; /* Space from question text on smaller screens */
+    width: 100%; /* Take full width on smaller screens */
+    justify-content: flex-end; /* Push buttons to the right */
+}
+
+.edit-button, .delete-button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9em;
+    transition: background-color 0.2s, transform 0.1s;
+    min-width: 80px; /* Ensure buttons have minimum width */
+}
+
+.edit-button {
+    background-color: #ffc107; /* Yellow for edit */
+    color: #333;
+}
+.edit-button:hover {
+    background-color: #e0a800;
+    transform: translateY(-1px);
+}
+
+.delete-button {
+    background-color: #dc3545; /* Red for delete */
+    color: white;
+}
+.delete-button:hover {
+    background-color: #c82333;
+    transform: translateY(-1px);
+}
+
+
+/* --- Other Admin Styles (No Change) --- */
+
+hr {
+    border: 0;
+    height: 1px;
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0));
+    margin: 30px 0;
+}
+
+.admin-login-container {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: #ffffff; /* Changed from #f7f7f7 to white */
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.admin-login-container h2 {
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.input-group label {
+    font-weight: 500;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.login-error {
+    color: #dc3545;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: 500;
+}
+
+.login-button {
+    padding: 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 10px;
+}
+
+.login-button:hover {
+    background-color: #0056b3;
+}
+
+/* --- Responsive Adjustments (No Change) --- */
+@media (max-width: 768px) {
+  .App-header h1 {
+    font-size: 2.5em;
+  }
+  .quiz-container, .result-container, .admin-container { /* Added .admin-container */
+    padding: 25px;
+    margin: 20px auto;
+  }
+  .question-text {
+    font-size: 1.8em;
+  }
+  .option-button, .reset-button {
+    font-size: 1em;
+    padding: 12px 20px;
+  }
+  .result-container h1 {
+    font-size: 2.5em;
+  }
+  .result-container p {
+    font-size: 1.5em;
+  }
+  .navbar {
+    gap: 15px;
+  }
+  .nav-link {
+    font-size: 1em;
+    padding: 6px 10px;
+  }
+  .admin-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .q-info {
+    flex-direction: column; /* Stack question info on small screens */
+    align-items: flex-start;
+  }
+  .q-answer {
+    margin-left: 0; /* Align with other info */
+    margin-top: 5px;
+  }
+  .q-actions {
+    justify-content: flex-start; /* Align buttons to the left */
+  }
+}
+
+@media (max-width: 480px) {
+  .App {
+    padding: 20px 10px;
+  }
+  .App-header h1 {
+    font-size: 2em;
+    margin-bottom: 20px;
+  }
+  .quiz-container, .result-container, .admin-container { /* Added .admin-container */
+    padding: 20px;
+    border-radius: 10px;
+  }
+  .question-count {
+    font-size: 1em;
+  }
+  .question-count span {
+    font-size: 1.2em;
+  }
+  .question-text {
+    font-size: 1.5em;
+    margin-bottom: 25px;
+  }
+  .answer-section {
+    gap: 10px;
+  }
+  .option-button {
+    padding: 10px 15px;
+    font-size: 0.9em;
+  }
+  .result-container h1 {
+    font-size: 2em;
+  }
+  .result-container p {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+  }
+  .reset-button {
+    font-size: 1em;
+    padding: 10px 20px;
+  }
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .nav-link {
+    width: 80%;
+    margin: 0 auto;
+  }
+  .question-item {
+    padding: 10px;
+  }
+  .q-number {
+    font-size: 1em;
+  }
+  .q-text {
+    font-size: 0.9em;
+  }
+  .q-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  .edit-button, .delete-button {
+    width: 100%;
+  }
+}
+
+/* --- Add to your src/App.css --- */
+
+/* Form Actions Container for Add/Update and Cancel buttons */
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.submit-button {
+    /* Existing styles for submit button */
+    flex-grow: 1; /* Allow it to grow */
+}
+
+.cancel-button {
+    padding: 12px;
+    background-color: #6c757d; /* Gray color */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    flex-grow: 1; /* Allow it to grow */
+}
+
+.cancel-button:hover {
+    background-color: #5a6268;
+}
+
+/* Style for disabled buttons */
+button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+
